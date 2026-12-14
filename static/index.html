@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Kudos | Team appreciation</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Kudos home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>Kudos</span>
+      </a>
+      <p class="topbar-note">A little appreciation goes a long way.</p>
+    </header>
+
+    <main>
+      <section id="auth-panel" class="auth-panel card" aria-labelledby="auth-title">
+        <p class="eyebrow">TEAM APPRECIATION</p>
+        <h1 id="auth-title">Celebrate the good stuff.</h1>
+        <p class="muted">Sign in to share a thank-you with a colleague.</p>
+        <form id="auth-form" class="form-stack">
+          <label>
+            Username
+            <input id="auth-username" name="username" autocomplete="username" required minlength="3" maxlength="30">
+          </label>
+          <label id="display-name-field" class="hidden">
+            Your name
+            <input id="auth-display-name" name="display_name" autocomplete="name" maxlength="80">
+          </label>
+          <label>
+            Password
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <p id="auth-error" class="error" role="alert"></p>
+          <button id="auth-submit" class="button button-primary" type="submit">Sign in</button>
+        </form>
+        <p class="auth-switch">
+          <span id="auth-switch-copy">New to Kudos?</span>
+          <button id="auth-switch" class="text-button" type="button">Create an account</button>
+        </p>
+        <p id="auth-help" class="form-hint">Use the account provided by your team administrator.</p>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden" aria-label="Kudos dashboard">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR TEAM, IN THE SPOTLIGHT</p>
+            <h1>Good work deserves a shout-out.</h1>
+            <p class="muted">Recognize a colleague and let everyone share the moment.</p>
+          </div>
+          <div class="account">
+            <span id="account-name"></span>
+            <span id="admin-badge" class="badge hidden">Admin</span>
+            <button id="sign-out" class="text-button" type="button">Sign out</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="card compose-card" aria-labelledby="compose-title">
+            <div class="section-heading">
+              <span class="icon-bubble" aria-hidden="true">✦</span>
+              <div>
+                <h2 id="compose-title">Give kudos</h2>
+                <p class="muted">Make someone’s day with a few kind words.</p>
+              </div>
+            </div>
+            <form id="kudos-form" class="form-stack">
+              <label for="recipient">Who are you celebrating?</label>
+              <select id="recipient" name="recipient_id" required>
+                <option value="">Choose a colleague</option>
+              </select>
+              <label for="message">Your message</label>
+              <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Tell them what they did and why it mattered…" required></textarea>
+              <div class="form-footer">
+                <span id="character-count" class="form-hint">0 / 500</span>
+                <button class="button button-primary" type="submit">Send kudos <span aria-hidden="true">→</span></button>
+              </div>
+              <p id="compose-status" class="status-message" role="status"></p>
+            </form>
+          </section>
+
+          <section class="feed-column" aria-labelledby="feed-title">
+            <div class="feed-heading">
+              <div>
+                <p class="eyebrow">GOOD THINGS HAPPENING</p>
+                <h2 id="feed-title">The kudos feed</h2>
+              </div>
+              <button id="refresh-feed" class="button button-quiet" type="button" aria-label="Refresh kudos feed">Refresh</button>
+            </div>
+            <div id="feed" class="feed-list" aria-live="polite"></div>
+          </section>
+        </div>
+        <p class="feed-footnote">Showing the 50 most recent kudos shared with your team.</p>
+      </section>
+    </main>
+    <footer>
+      <span>Built for noticing the people who make work better.</span>
+    </footer>
+  </body>
+</html>
